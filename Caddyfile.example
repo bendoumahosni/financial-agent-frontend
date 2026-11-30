@@ -1,0 +1,20 @@
+{
+	# Ce conteneur ne fait jamais de HTTPS : le TLS est géré par le Caddy d'entrée.
+	auto_https off
+}
+
+:80 {
+	root * /srv
+
+	# Les fichiers de /assets portent un hash dans leur nom : cache longue durée sans risque.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# index.html ne doit jamais être mis en cache, sinon un nouveau déploiement n'apparaît pas.
+	@index path / /index.html
+	header @index Cache-Control "no-cache"
+
+	# Routes React (/memories, /emails…) : on renvoie index.html.
+	try_files {path} /index.html
+	file_server
+}

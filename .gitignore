@@ -1,0 +1,9 @@
+node_modules
+dist
+*.tsbuildinfo
+.vite
+*.log
+
+# Secrets locaux éventuels (les .env.development et .env.production, eux, sont versionnés)
+.env.local
+.env.*.local
